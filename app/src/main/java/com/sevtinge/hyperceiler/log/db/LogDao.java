@@ -28,6 +28,16 @@ import java.util.List;
 @Dao
 public interface LogDao {
 
+    @Query("SELECT * FROM logs WHERE module = :module AND level IN ('W','E','C') " +
+        "ORDER BY timestamp DESC, id DESC LIMIT 100")
+    List<LogEntry> recentIssues(String module);
+
+    @Query("SELECT * FROM logs WHERE module = 'Xposed' AND source_group = 'log' " +
+        "AND timestamp >= :since AND (message LIKE '%Hook initialization completed%' " +
+        "OR message LIKE '%Hook Failed:%' OR message LIKE '%Skip hook because initDexKit failed%') " +
+        "ORDER BY timestamp DESC, id DESC LIMIT 600")
+    List<LogEntry> recentInitializations(long since);
+
     /**
      * 1. 写入：插入单条 (App 运行时产生)
      */

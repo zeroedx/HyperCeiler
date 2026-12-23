@@ -82,6 +82,15 @@
 
     <PreferenceCategory android:title="@string/settings_bug_title">
         <Preference
+            android:key="prefs_key_feedback_diagnostics"
+            android:title="问题诊断"
+            android:summary="查看功能状态、异常记录和系统应用版本，导出脱敏诊断包">
+            <intent
+                android:targetPackage="com.sevtinge.hyperceiler"
+                android:targetClass="com.sevtinge.hyperceiler.diagnostics.FeedbackActivity" />
+        </Preference>
+
+        <Preference
             android:fragment="com.sevtinge.hyperceiler.home.safemode.SafeModeFragment"
             android:key="prefs_key_safe_mode"
             android:summary="@string/settings_safe_mode_desc"

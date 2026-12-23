@@ -35,6 +35,11 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - name: 检查诊断数据脱敏
+        run: |
+          javac -d "$RUNNER_TEMP" app/src/main/java/com/sevtinge/hyperceiler/diagnostics/DiagnosticText.java app/src/test/java/com/sevtinge/hyperceiler/diagnostics/DiagnosticTextCheck.java
+          java -cp "$RUNNER_TEMP" com.sevtinge.hyperceiler.diagnostics.DiagnosticTextCheck
+
       - name: 安装 Android 17 编译工具
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" "cmake;3.22.1"

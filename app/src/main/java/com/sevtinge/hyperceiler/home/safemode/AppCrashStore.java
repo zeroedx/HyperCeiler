@@ -22,6 +22,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 
+import com.sevtinge.hyperceiler.BuildConfig;
+import com.sevtinge.hyperceiler.diagnostics.DiagnosticText;
+
 public final class AppCrashStore {
 
     private static final String PREFS_NAME = "app_crash_store";
@@ -49,8 +52,12 @@ public final class AppCrashStore {
         editor.putString(KEY_CLASS, first != null ? first.getClassName() : null);
         editor.putString(KEY_METHOD, first != null ? first.getMethodName() : null);
         editor.putInt(KEY_LINE, first != null ? first.getLineNumber() : -1);
-        editor.putString(KEY_STACK, android.util.Log.getStackTraceString(throwable));
-        editor.putLong(KEY_TIME, System.currentTimeMillis());
+        String stack = android.util.Log.getStackTraceString(throwable);
+        long time = System.currentTimeMillis();
+        editor.putString(KEY_STACK, stack);
+        editor.putLong(KEY_TIME, time);
+        editor.putString("last_diagnostic", BuildConfig.VERSION_NAME + "  " + new java.util.Date(time)
+            + "\n" + DiagnosticText.stack(stack, 40));
         editor.commit();
     }
 
@@ -74,7 +81,13 @@ public final class AppCrashStore {
     }
 
     public static void clear(Context context) {
-        prefs(context).edit().clear().apply();
+        // Dismiss the pending crash and discard all raw details, retaining just one safe trace.
+        SharedPreferences store = prefs(context);
+        store.edit().clear().putString("last_diagnostic", store.getString("last_diagnostic", null)).apply();
+    }
+
+    public static String lastDiagnostic(Context context) {
+        return prefs(context).getString("last_diagnostic", "暂无模块异常记录");
     }
 
     private static SharedPreferences prefs(Context context) {
