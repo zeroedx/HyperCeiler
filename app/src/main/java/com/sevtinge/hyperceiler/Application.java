@@ -35,7 +35,6 @@ import com.sevtinge.hyperceiler.home.safemode.AppCrashStore;
 import com.sevtinge.hyperceiler.home.task.AppInitializer;
 import com.sevtinge.hyperceiler.log.LogManager;
 import com.sevtinge.hyperceiler.provision.fragment.PermissionSettingsFragment;
-import com.sevtinge.hyperceiler.utils.DeviceInfoBuilder;
 import com.sevtinge.hyperceiler.utils.FrameworkStatusManager;
 import com.sevtinge.hyperceiler.utils.LSPosedScopeHelper;
 import com.sevtinge.hyperceiler.utils.ScopeManager;
@@ -81,7 +80,7 @@ public class Application extends fan.app.Application
 
         // A preferences Provider query can cold-start the app without opening its UI.
         // Keep the log repository ready, but never import historical logs on that path.
-        LogManager.init(this, DeviceInfoBuilder::build, null);
+        LogManager.init(this);
         setupCrashHandler();
         com.sevtinge.hyperceiler.home.runtime.HomeConfigRootClient.start(this);
     }

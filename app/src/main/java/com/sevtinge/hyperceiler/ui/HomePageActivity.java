@@ -296,7 +296,7 @@ public class HomePageActivity extends AppCompatActivity
             mPrewarmAboutTask = null;
         }
         // Log health/import belongs to an explicit UI session, not Provider startup.
-        LogManager.init(this, null, () -> XposedLogLoader.syncLogsToDatabaseSync(this));
+        LogManager.init(this, () -> XposedLogLoader.syncLogsToDatabaseSync(this));
         AppInitializer.initOnActivityPostFirstFrame(this, this);
         scheduleSecondaryTabsPrewarm();
     }

@@ -57,7 +57,7 @@ public final class AppCrashStore {
         editor.putString(KEY_STACK, stack);
         editor.putLong(KEY_TIME, time);
         editor.putString("last_diagnostic", BuildConfig.VERSION_NAME + "  " + new java.util.Date(time)
-            + "\n" + DiagnosticText.stack(stack, 40));
+            + "\n" + DiagnosticText.stack(stack, Integer.MAX_VALUE));
         editor.commit();
     }
 
@@ -84,6 +84,10 @@ public final class AppCrashStore {
         // Dismiss the pending crash and discard all raw details, retaining just one safe trace.
         SharedPreferences store = prefs(context);
         store.edit().clear().putString("last_diagnostic", store.getString("last_diagnostic", null)).apply();
+    }
+
+    public static void clearAll(Context context) {
+        prefs(context).edit().clear().apply();
     }
 
     public static String lastDiagnostic(Context context) {

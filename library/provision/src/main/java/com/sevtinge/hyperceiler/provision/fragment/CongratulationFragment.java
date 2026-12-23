@@ -341,8 +341,10 @@ public class CongratulationFragment extends BaseFragment implements IOnFocusList
             ActivityOptions customTaskAnimation = ActivityOptions.makeCustomAnimation(requireContext(), R.anim.enter_home_anim, R.anim.provision_out_anim);
             startActivity(getHomeIntent(), customTaskAnimation.toBundle());
             ModuleLog.d(TAG, "startHome success " + customTaskAnimation);
-        } catch (Exception ex) {}
-        ModuleLog.e(TAG, "getActivityOptions fail");
+        } catch (Exception ex) {
+            ModuleLog.e(TAG, "startHome failed: " + android.util.Log.getStackTraceString(ex));
+
+        }
         finish();
     }
 

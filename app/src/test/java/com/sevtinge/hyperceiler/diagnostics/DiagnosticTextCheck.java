@@ -16,6 +16,21 @@ public final class DiagnosticTextCheck {
         check("TestRule  已初始化", DiagnosticText.rule(prefix + "Hook initialization completed; " + secret));
         check("TestRule  初始化失败", DiagnosticText.rule(prefix + "Hook Failed: " + secret));
         check("TestRule  初始化失败", DiagnosticText.rule(prefix + "Skip hook because initDexKit failed"));
+        check("current", DiagnosticText.bucket(200, 200));
+        check("history", DiagnosticText.bucket(199, 200));
+        check("unknown", DiagnosticText.bucket(0, 200));
+        String header = "[ 2026-12-24 E/LSPosedFramework ] ";
+        check("其他模块", DiagnosticText.source(header + "(com.example)[example.module,tag] message"));
+        check("HyperCeiler", DiagnosticText.source(header + "(android)[com.sevtinge.hyperceiler,tag] message"));
+        check("系统或框架", DiagnosticText.source(header + secret));
+        check("", DiagnosticText.summary(secret));
+        check("", DiagnosticText.summary("wall=123 sweep cadence backoff " + secret));
+        check("recents card haptic config unavailable status=0",
+            DiagnosticText.summary("recents card haptic config unavailable status=0; " + secret).trim());
+        check("IllegalArgumentException\n  at com.sevtinge.hyperceiler.Test.run:42\n  at android.os.Handler.post:9"
+            + "\nCaused by: java.io.IOException\n  at demo.Test.run:7",
+            DiagnosticText.stack(trace + "\nCaused by: java.io.IOException: " + secret
+                + "\n at demo.Test.run(Test.java:7)", 10));
     }
 
     private static void check(String expected, String actual) {
