@@ -45,11 +45,6 @@
             app:entries="@array/settings_icon_mode"
             app:entryValues="@array/settings_icon_mode_value" />
 
-        <fan.preference.DropDownPreference
-            android:defaultValue="0"
-            android:key="prefs_key_settings_app_language"
-            android:title="@string/settings_app_language" />
-
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/settings_module_title">

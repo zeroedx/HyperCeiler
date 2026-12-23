@@ -20,7 +20,9 @@ package com.sevtinge.hyperceiler;
 
 import static android.os.Process.killProcess;
 
+import android.app.LocaleManager;
 import android.content.Context;
+import android.os.LocaleList;
 import android.os.Process;
 import android.os.UserManager;
 
@@ -38,6 +40,8 @@ import com.sevtinge.hyperceiler.utils.FrameworkStatusManager;
 import com.sevtinge.hyperceiler.utils.LSPosedScopeHelper;
 import com.sevtinge.hyperceiler.utils.ScopeManager;
 import com.sevtinge.hyperceiler.utils.XposedActivateHelper;
+
+import java.util.Locale;
 
 import fan.provision.OobeUtils;
 import io.github.libxposed.service.XposedService;
@@ -57,7 +61,7 @@ public class Application extends fan.app.Application
             super.attachBaseContext(base);
             return;
         }
-        super.attachBaseContext(com.sevtinge.hyperceiler.utils.LanguageHelper.wrapContext(base));
+        super.attachBaseContext(base);
         AppInitializer.attach(this);
     }
 
@@ -65,7 +69,12 @@ public class Application extends fan.app.Application
     public void onCreate() {
         super.onCreate();
         if (com.sevtinge.hyperceiler.libhook.provider.HomeDockGlassProvider.isProcess(this)) return;
-        // 应用启动阶段，预热非 UI 任务（如 Shell、语言包、权限检查）
+        // 同步系统控件及第三方库的语言，并覆盖旧版保存的应用语言。
+        LocaleManager locales = getSystemService(LocaleManager.class);
+        LocaleList chinese = new LocaleList(Locale.SIMPLIFIED_CHINESE);
+        if (locales != null && !chinese.equals(locales.getApplicationLocales())) {
+            locales.setApplicationLocales(chinese);
+        }
         AppInitializer.initOnAppCreate(this);
         syncHookAvailabilityIfUnlocked();
         FrameworkStatusManager.init();
@@ -76,7 +85,6 @@ public class Application extends fan.app.Application
         setupCrashHandler();
         com.sevtinge.hyperceiler.home.runtime.HomeConfigRootClient.start(this);
     }
-
 
     @Override
     public void onServiceBind(@NonNull XposedService service) {

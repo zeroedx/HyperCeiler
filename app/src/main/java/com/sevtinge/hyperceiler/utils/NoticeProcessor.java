@@ -50,7 +50,6 @@ import com.sevtinge.hyperceiler.R;
 import com.sevtinge.hyperceiler.common.log.AndroidLog;
 import com.sevtinge.hyperceiler.common.utils.PrefsBridge;
 import com.sevtinge.hyperceiler.expansion.utils.SignUtils;
-import com.sevtinge.hyperceiler.utils.LanguageHelper;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -61,6 +60,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import fan.appcompat.app.AlertDialog;
 
@@ -114,7 +114,6 @@ public class NoticeProcessor {
             return null;
         }
     }
-
 
     /**
      * Network request
@@ -183,7 +182,6 @@ public class NoticeProcessor {
         return n;
     }
 
-
     /**
      * Check new notice valid
      */
@@ -221,7 +219,7 @@ public class NoticeProcessor {
         }
 
         // HyperCeiler language
-        String lang = LanguageHelper.getCurrentLocale(context).toLanguageTag();
+        String lang = Locale.SIMPLIFIED_CHINESE.toLanguageTag();
         if (!matchStringListAllowAll(n.lang, lang)) {
             return false;
         }
@@ -323,7 +321,6 @@ public class NoticeProcessor {
         }
         return list;
     }
-
 
     /**
      * Notice Data Structure

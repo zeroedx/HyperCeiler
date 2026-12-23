@@ -11,7 +11,6 @@ import android.os.Process;
 import android.text.TextUtils;
 
 import com.sevtinge.hyperceiler.utils.AppIconCache;
-import com.sevtinge.hyperceiler.utils.LanguageHelper;
 import com.sevtinge.hyperceiler.utils.ThreadUtils;
 
 import java.util.ArrayList;
@@ -47,7 +46,7 @@ public class IconTitleLoader {
      * 图标缓存按包名和尺寸区分，避免不同列表互相串尺寸。
      */
     public static AppInfo getCached(Context context, String pkg, int iconSizePx) {
-        CharSequence label = sLabelCache.get(buildLabelCacheKey(pkg, getLocaleTag(context)));
+        CharSequence label = sLabelCache.get(buildLabelCacheKey(pkg, Locale.SIMPLIFIED_CHINESE.toLanguageTag()));
         Drawable icon = AppIconCache.getCached(context, pkg, iconSizePx);
         Boolean runtime = sRuntimeCache.get(pkg);
         if (label == null || icon == null || runtime == null) {
@@ -59,7 +58,7 @@ public class IconTitleLoader {
     public static void load(Context context, String pkg, int iconSizePx, LoadCallback callback) {
         Context labelContext = context;
         Context appContext = context.getApplicationContext();
-        Locale locale = getLocaleSnapshot(labelContext);
+        Locale locale = Locale.SIMPLIFIED_CHINESE;
         String localeTag = locale.toLanguageTag();
         int generation = sLabelCacheGeneration.get();
         AppInfo cached = getCached(labelContext, pkg, iconSizePx);
@@ -112,7 +111,7 @@ public class IconTitleLoader {
     public static void preloadAll(Context context, List<String> packageNames, int iconSizePx, Runnable onComplete) {
         Context labelContext = context;
         Context appContext = context.getApplicationContext();
-        Locale locale = getLocaleSnapshot(labelContext);
+        Locale locale = Locale.SIMPLIFIED_CHINESE;
         String localeTag = locale.toLanguageTag();
         int generation = sLabelCacheGeneration.get();
         List<String> toLoad = new ArrayList<>();
@@ -243,14 +242,6 @@ public class IconTitleLoader {
         } catch (Throwable ignored) {
         }
         return false;
-    }
-
-    private static Locale getLocaleSnapshot(Context context) {
-        return LanguageHelper.getCurrentLocale(context);
-    }
-
-    private static String getLocaleTag(Context context) {
-        return getLocaleSnapshot(context).toLanguageTag();
     }
 
     public interface LoadCallback {

@@ -52,7 +52,6 @@ import com.sevtinge.hyperceiler.ui.SplashActivity;
 import com.sevtinge.hyperceiler.utils.DialogHelper;
 import com.sevtinge.hyperceiler.utils.HotReloadDialogHelper;
 import com.sevtinge.hyperceiler.utils.HotReloadManager;
-import com.sevtinge.hyperceiler.utils.LanguageHelper;
 import com.sevtinge.hyperceiler.utils.ScopeManager;
 
 import java.util.ArrayList;
@@ -74,7 +73,6 @@ public class SettingsFragment extends BasePreferenceFragment
     SwitchPreference mHideAppIcon;
 
     DropDownPreference mLogLevel;
-    DropDownPreference mLanguage;
     SwitchPreference mScopeSyncPreference;
     Preference mScopePreference;
     Preference mHotReloadPreference;
@@ -116,14 +114,12 @@ public class SettingsFragment extends BasePreferenceFragment
     public void initPrefs() {
         int mIconMode = AppSettingsStore.getIconIndex(requireContext());
         int iconModeStyle = AppSettingsStore.getIconModeIndex(requireContext());
-        int languageIndex = LanguageHelper.getCurrentLanguageIndex(requireContext());
         boolean hideAppIconEnabled = AppSettingsStore.isHideAppIconEnabled(requireContext());
         boolean isFloating = AppSettingsStore.isFloatNavEnabled(requireContext());
         boolean scopeSyncEnabled = AppSettingsStore.isScopeSyncEnabled(requireContext());
 
         mIconModePreference = findPreference("prefs_key_settings_icon");
         mIconModeValue = findPreference("prefs_key_settings_icon_mode");
-        mLanguage = findPreference("prefs_key_settings_app_language");
         mHideAppIcon = findPreference("prefs_key_settings_hide_app_icon");
         mFloatBottomPreference = findPreference("prefs_key_settings_float_nav");
         mLogLevel = findPreference("prefs_key_log_level_v2");
@@ -147,11 +143,6 @@ public class SettingsFragment extends BasePreferenceFragment
         if (mIconModeValue != null) {
             mIconModeValue.setPersistent(false);
         }
-        if (mLanguage != null) {
-            mLanguage.setPersistent(false);
-            mLanguage.setEntries(LanguageHelper.getLanguageEntries(requireContext()));
-            mLanguage.setEntryValues(LanguageHelper.getLanguageEntryValues());
-        }
 
         if (mHideAppIcon != null) {
             mHideAppIcon.setChecked(hideAppIconEnabled);
@@ -168,19 +159,9 @@ public class SettingsFragment extends BasePreferenceFragment
         if (mIconModeValue != null) {
             mIconModeValue.setValueIndex(iconModeStyle);
         }
-        if (mLanguage != null) {
-            mLanguage.setValueIndex(languageIndex);
-        }
 
         setIconMode(mIconMode);
         mIconModePreference.setOnPreferenceChangeListener(this);
-
-        mLanguage.setOnPreferenceChangeListener((preference, o) -> {
-            int index = Integer.parseInt((String) o);
-            LanguageHelper.setIndexLanguage(getActivity(), index, true);
-            SearchHelper.initIndex(requireContext(), true);
-            return true;
-        });
 
         mIconModeValue.setOnPreferenceChangeListener((preference, newValue) -> {
             AppSettingsStore.setIconModeIndex(requireContext(), Integer.parseInt((String) newValue));
@@ -286,7 +267,6 @@ public class SettingsFragment extends BasePreferenceFragment
                         PrefsBridge.clearAllByApp();
                         AppSettingsStore.resetGlobalToDefaults(requireContext());
                         OobeUtils.resetOobeState(requireContext());
-                        LanguageHelper.clearLanguage(requireContext());
                         SearchHelper.initIndex(requireContext(), true);
                         Toast.makeText(getActivity(), com.sevtinge.hyperceiler.core.R.string.reset_okay, Toast.LENGTH_LONG).show();
                     }

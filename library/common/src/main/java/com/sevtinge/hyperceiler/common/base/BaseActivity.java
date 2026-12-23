@@ -1,6 +1,5 @@
 package com.sevtinge.hyperceiler.common.base;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -13,18 +12,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.sevtinge.hyperceiler.common.R;
-import com.sevtinge.hyperceiler.common.utils.AppLanguageHelper;
 
 import fan.appcompat.app.AppCompatActivity;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
     protected FrameLayout mContent;
-
-    @Override
-    protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(AppLanguageHelper.wrapContext(newBase));
-    }
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -77,7 +70,6 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected boolean onMenuItemClick(MenuItem item) {
         return false; // 子类处理返回true
     }
-
 
     // ==================== 菜单相关 ====================
 

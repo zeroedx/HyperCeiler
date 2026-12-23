@@ -91,14 +91,6 @@
         </Preference>
 
         <Preference
-            android:summary="@string/about_crwd_desc"
-            android:title="@string/about_crwd">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="https://hosted.weblate.org/engage/hyperceiler/" />
-        </Preference>
-
-        <Preference
             android:summary="@string/about_donation_desc"
             android:title="@string/about_donation">
             <intent

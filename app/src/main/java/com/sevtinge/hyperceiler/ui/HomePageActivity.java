@@ -6,11 +6,10 @@ import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.SUP
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.SUPPORT_PARTIAL;
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.getAndroidVersion;
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.getHyperOSVersion;
-import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.getSmallVersion;
+import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.getSystemVersionIncremental;
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.getVersionListText;
 import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.System.isVersionListed;
 
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -85,11 +84,6 @@ public class HomePageActivity extends AppCompatActivity
     private Runnable mPrewarmAboutTask;
     private Runnable mPostFirstFrameDecorTask;
     private final List<MessageQueue.IdleHandler> mStartupIdleHandlers = new ArrayList<>();
-
-    @Override
-    protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(com.sevtinge.hyperceiler.utils.LanguageHelper.wrapContext(newBase));
-    }
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -444,11 +438,9 @@ public class HomePageActivity extends AppCompatActivity
     }
 
     private String formatHyperOsVersion() {
-        float smallVersion = getSmallVersion();
-        if (smallVersion > 0f) {
-            return String.valueOf(smallVersion);
-        }
-        return String.valueOf(getHyperOSVersion());
+        String version = getSystemVersionIncremental();
+        if (version.startsWith("OS")) version = version.substring(2);
+        return version.isBlank() ? String.valueOf(getHyperOSVersion()) : version;
     }
 
     private void exitForUnsupportedVersion() {

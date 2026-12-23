@@ -91,6 +91,7 @@ android {
     }
 
     androidResources {
+        localeFilters += "zh-rCN"
         additionalParameters += listOf("--allow-reserved-package-id", "--package-id", "0x36")
     }
 

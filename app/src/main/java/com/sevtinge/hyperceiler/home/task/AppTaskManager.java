@@ -13,7 +13,6 @@ import com.sevtinge.hyperceiler.libhook.utils.pkg.CheckModifyUtils;
 import com.sevtinge.hyperceiler.search.SearchHelper;
 import com.sevtinge.hyperceiler.ui.HomePageActivity;
 import com.sevtinge.hyperceiler.utils.LSPosedScopeHelper;
-import com.sevtinge.hyperceiler.utils.LanguageHelper;
 import com.sevtinge.hyperceiler.utils.LogServiceUtils;
 import com.sevtinge.hyperceiler.utils.NoticeProcessor;
 import com.sevtinge.hyperceiler.utils.ScopeManager;
@@ -52,13 +51,6 @@ public class AppTaskManager {
      */
     public static void setupAppTasks(Context context) {
         TaskRunner runner = TaskRunner.getInstance();
-
-        runner.addTask(new Task("LanguageInit", false) {
-            @Override
-            public void execute() {
-                LanguageHelper.init(context);
-            }
-        });
 
         runner.addTask(new Task("BaseEnv", false) {
             @Override

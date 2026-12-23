@@ -31,7 +31,6 @@ import androidx.preference.Preference;
 import androidx.preference.SwitchPreference;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.sevtinge.hyperceiler.common.utils.AppLanguageHelper;
 import com.sevtinge.hyperceiler.common.utils.AppSettingsStore;
 import com.sevtinge.hyperceiler.common.utils.PrefsConfigurator;
 import com.sevtinge.hyperceiler.provision.R;
@@ -44,14 +43,12 @@ public class BasicSettingsFragment extends PreferenceFragment {
     private static final String SCOPE_PICKER_CLASS_NAME = "com.sevtinge.hyperceiler.sub.ScopePickerActivity";
     private static final String SCOPE_PICKER_EXTRA_INITIALIZATION_MODE = "initialization_mode";
     private static final String LAUNCHER_ACTIVITY_CLASS_NAME = "com.sevtinge.hyperceiler.ui.LauncherActivity";
-    private static final String PREF_APP_LANGUAGE = "prefs_key_settings_app_language";
 
     private boolean mIsScrolledBottom = false;
 
     SwitchPreference mHideAppIcon;
     SwitchPreference mScopeSyncPreference;
     Preference mScopePreference;
-    DropDownPreference mLanguagePreference;
     DropDownPreference mIconModePreference;
     DropDownPreference mIconModeValue;
 
@@ -65,7 +62,6 @@ public class BasicSettingsFragment extends PreferenceFragment {
         mHideAppIcon = findPreference("prefs_key_settings_hide_app_icon");
         mScopeSyncPreference = findPreference("prefs_key_settings_scope_sync");
         mScopePreference = findPreference("prefs_key_settings_scope");
-        mLanguagePreference = findPreference(PREF_APP_LANGUAGE);
         mIconModePreference = findPreference("prefs_key_settings_icon");
         mIconModeValue = findPreference("prefs_key_settings_icon_mode");
 
@@ -74,11 +70,6 @@ public class BasicSettingsFragment extends PreferenceFragment {
         }
         if (mScopeSyncPreference != null) {
             mScopeSyncPreference.setPersistent(false);
-        }
-        if (mLanguagePreference != null) {
-            mLanguagePreference.setPersistent(false);
-            mLanguagePreference.setEntries(AppLanguageHelper.getLanguageEntries(requireContext()));
-            mLanguagePreference.setEntryValues(AppLanguageHelper.getLanguageEntryValues());
         }
         if (mIconModePreference != null) {
             mIconModePreference.setPersistent(false);
@@ -104,14 +95,12 @@ public class BasicSettingsFragment extends PreferenceFragment {
         });
 
         int mIconMode = AppSettingsStore.getIconIndex(requireContext());
-        int languageIndex = AppLanguageHelper.getCurrentLanguageIndex(requireContext());
         int iconModeValue = AppSettingsStore.getIconModeIndex(requireContext());
         boolean hideAppIconEnabled = AppSettingsStore.isHideAppIconEnabled(requireContext());
         boolean scopeSyncEnabled = AppSettingsStore.isScopeSyncEnabled(requireContext());
         mHideAppIcon = findPreference("prefs_key_settings_hide_app_icon");
         mScopeSyncPreference = findPreference("prefs_key_settings_scope_sync");
         mScopePreference = findPreference("prefs_key_settings_scope");
-        mLanguagePreference = findPreference(PREF_APP_LANGUAGE);
         mIconModePreference = findPreference("prefs_key_settings_icon");
         mIconModeValue = findPreference("prefs_key_settings_icon_mode");
 
@@ -120,9 +109,6 @@ public class BasicSettingsFragment extends PreferenceFragment {
         }
         if (mScopeSyncPreference != null) {
             mScopeSyncPreference.setChecked(scopeSyncEnabled);
-        }
-        if (mLanguagePreference != null) {
-            mLanguagePreference.setValueIndex(languageIndex);
         }
         if (mIconModePreference != null) {
             mIconModePreference.setValueIndex(mIconMode);
@@ -156,11 +142,6 @@ public class BasicSettingsFragment extends PreferenceFragment {
         });
         mIconModeValue.setOnPreferenceChangeListener((preference, newValue) -> {
             AppSettingsStore.setIconModeIndex(requireContext(), Integer.parseInt((String) newValue));
-            return true;
-        });
-        mLanguagePreference.setOnPreferenceChangeListener((preference, newValue) -> {
-            int index = Integer.parseInt((String) newValue);
-            AppLanguageHelper.setIndexLanguage(requireActivity(), index, true);
             return true;
         });
 

@@ -18,7 +18,6 @@
 */
 package com.sevtinge.hyperceiler.sub;
 
-import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -51,7 +50,6 @@ import com.sevtinge.hyperceiler.libhook.utils.api.BitmapUtils;
 import com.sevtinge.hyperceiler.model.adapter.AppDataAdapter;
 import com.sevtinge.hyperceiler.model.data.AppData;
 import com.sevtinge.hyperceiler.model.data.AppDataManager;
-import com.sevtinge.hyperceiler.utils.LanguageHelper;
 import com.sevtinge.hyperceiler.utils.ScopeManager;
 import com.sevtinge.hyperceiler.utils.ThreadUtils;
 
@@ -103,11 +101,6 @@ public class SubPickerActivity extends AppCompatActivity
     private final List<AppData> mCurrentAppDataList = new ArrayList<>();  // 当前显示数据
     private final Set<String> mAvailableImePackages = new LinkedHashSet<>();
     private boolean mImeSelectionApplying = false;
-
-    @Override
-    protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(LanguageHelper.wrapContext(newBase));
-    }
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {

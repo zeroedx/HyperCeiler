@@ -18,33 +18,14 @@
 */
 package com.sevtinge.hyperceiler.prefs;
 
-
-import static com.sevtinge.hyperceiler.libhook.utils.api.DeviceHelper.Hardware.getLanguage;
-
 import android.content.Context;
-import android.content.res.AssetManager;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.AttributeSet;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 
-import com.sevtinge.hyperceiler.common.log.AndroidLog;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import com.sevtinge.hyperceiler.utils.TipProvider;
 
 public class TipsPreference extends Preference {
 
@@ -71,89 +52,6 @@ public class TipsPreference extends Preference {
     }
 
     public void updateTips() {
-        getRandomTipAsync(mContext, getLanguage(), tip -> {
-            setSummary("Tip: " + tip);
-        });
-    }
-
-
-    private static final Random RANDOM = new Random();
-    private static final Object TIPS_CACHE_LOCK = new Object();
-    private static final Map<String, List<String>> TIPS_CACHE = new HashMap<>();
-    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
-
-    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
-
-    public static void getRandomTipAsync(Context context, String language, TipCallback callback) {
-        List<String> tips = getTips(context, language);
-        if (tips.isEmpty()) {
-            callback.onTipReady("Get random tip is empty.");
-            return;
-        }
-
-        EXECUTOR.execute(() -> {
-            String tip = tips.get(RANDOM.nextInt(tips.size()));
-            MAIN_HANDLER.post(() -> callback.onTipReady(tip));
-        });
-    }
-
-    public static List<String> getTips(Context context, String language) {
-        List<String> cached = TIPS_CACHE.get(language);
-        if (cached != null) {
-            return cached;
-        }
-
-        List<String> loaded = loadTips(context, language);
-        if (loaded == null || loaded.isEmpty()) {
-            return Collections.emptyList();
-        }
-
-        synchronized (TIPS_CACHE_LOCK) {
-            List<String> again = TIPS_CACHE.get(language);
-            if (again != null) {
-                return again;
-            }
-
-            List<String> immutable = List.copyOf(loaded);
-            TIPS_CACHE.put(language, immutable);
-            return immutable;
-        }
-    }
-
-    private static List<String> loadTips(Context context, String language) {
-        AssetManager assetManager = context.getAssets();
-        String fileName = "tips/tips-" + language;
-        List<String> tipsList = new ArrayList<>();
-
-        try (InputStream inputStream = openTipsFile(assetManager, fileName);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
-
-            String line;
-            while ((line = reader.readLine()) != null) {
-                line = line.trim();
-                if (!line.isEmpty() && !line.startsWith("//")) {
-                    tipsList.add(line);
-                }
-            }
-        } catch (IOException e) {
-            AndroidLog.e(
-                "MainActivityContextHelper",
-                "loadTips error: " + e.getMessage()
-            );
-        }
-
-        return tipsList;
-    }
-
-    private static InputStream openTipsFile(AssetManager assetManager, String fileName) throws IOException {
-        try {
-            return assetManager.open(fileName);
-        } catch (IOException ex) {
-            return assetManager.open("tips/tips");
-        }
-    }
-
-    public interface TipCallback {
-        void onTipReady(String tip);
+        TipProvider.getRandomTipAsync(mContext, tip -> setSummary("提示：" + tip));
     }
 }

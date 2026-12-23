@@ -26,7 +26,6 @@ import com.sevtinge.hyperceiler.prefs.PreferenceHeader;
 import com.sevtinge.hyperceiler.search.data.AppDatabase;
 import com.sevtinge.hyperceiler.search.data.ModDao;
 import com.sevtinge.hyperceiler.search.data.ModEntity;
-import com.sevtinge.hyperceiler.utils.LanguageHelper;
 
 import org.xmlpull.v1.XmlPullParser;
 
@@ -36,6 +35,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -91,7 +91,7 @@ public class SearchHelper {
         }
         return BuildConfig.VERSION_CODE + "|" + BuildConfig.GIT_HASH + "|"
             + installation + "|"
-            + LanguageHelper.getCurrentLocale(context).toLanguageTag() + "|"
+            + Locale.SIMPLIFIED_CHINESE.toLanguageTag() + "|"
             + isHyperOSVersion(4f);
     }
 
@@ -296,7 +296,7 @@ public class SearchHelper {
 
     private static Resources getLocaleResources(Context context) {
         Configuration config = new Configuration(context.getResources().getConfiguration());
-        config.setLocale(LanguageHelper.getCurrentLocale(context));
+        config.setLocale(Locale.SIMPLIFIED_CHINESE);
         return context.createConfigurationContext(config).getResources();
     }
 

@@ -2,7 +2,6 @@ package com.sevtinge.hyperceiler.common.utils;
 
 import android.content.ContentValues;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.net.Uri;
 import android.text.TextUtils;
@@ -25,14 +24,12 @@ public final class AppSettingsStore {
     public static final String KEY_SCOPE_SYNC = "settings_scope_sync";
     public static final String KEY_ICON = "settings_icon";
     public static final String KEY_ICON_MODE = "settings_icon_mode";
-    public static final String KEY_APP_LANGUAGE = "settings_app_language";
 
     public static final String PREF_HIDE_APP_ICON = "prefs_key_settings_hide_app_icon";
     public static final String PREF_FLOAT_NAV = "prefs_key_settings_float_nav";
     public static final String PREF_SCOPE_SYNC = "prefs_key_settings_scope_sync";
     public static final String PREF_ICON = "prefs_key_settings_icon";
     public static final String PREF_ICON_MODE = "prefs_key_settings_icon_mode";
-    public static final String PREF_APP_LANGUAGE = "prefs_key_settings_app_language";
 
     private AppSettingsStore() {
     }
@@ -77,35 +74,6 @@ public final class AppSettingsStore {
         putInt(context, KEY_ICON_MODE, PREF_ICON_MODE, index);
     }
 
-    public static int getAppLanguageIndex(@Nullable Context context) {
-        return getAppLanguageIndex(context, 0);
-    }
-
-    public static int getAppLanguageIndex(@Nullable Context context, int defValue) {
-        String raw = getGlobalString(context, KEY_APP_LANGUAGE);
-        if (!TextUtils.isEmpty(raw)) {
-            try {
-                return Integer.parseInt(raw);
-            } catch (NumberFormatException ignored) {
-            }
-        }
-
-        int fallback = getAppLanguageIndexFromPrefs(context, defValue);
-        if (fallback != defValue) {
-            putGlobalString(context, KEY_APP_LANGUAGE, Integer.toString(fallback));
-        }
-        return fallback;
-    }
-
-    public static void setAppLanguageIndex(@Nullable Context context, int index) {
-        putInt(context, KEY_APP_LANGUAGE, PREF_APP_LANGUAGE, index);
-    }
-
-    public static void clearAppLanguageIndex(@Nullable Context context) {
-        putGlobalString(context, KEY_APP_LANGUAGE, "");
-        PrefsBridge.removeByApp(PREF_APP_LANGUAGE);
-    }
-
     public static void syncGlobalFromPrefs(@Nullable Context context) {
         if (context == null) {
             return;
@@ -117,7 +85,6 @@ public final class AppSettingsStore {
         syncBooleanIfPresent(context, allPrefs, PREF_SCOPE_SYNC, KEY_SCOPE_SYNC, false);
         syncIntIfPresent(context, allPrefs, PREF_ICON, KEY_ICON, 0);
         syncIntIfPresent(context, allPrefs, PREF_ICON_MODE, KEY_ICON_MODE, 0);
-        syncIntIfPresent(context, allPrefs, PREF_APP_LANGUAGE, KEY_APP_LANGUAGE, 0);
     }
 
     public static void resetGlobalToDefaults(@Nullable Context context) {
@@ -126,7 +93,6 @@ public final class AppSettingsStore {
         putGlobalString(context, KEY_SCOPE_SYNC, Boolean.toString(false));
         putGlobalString(context, KEY_ICON, Integer.toString(0));
         putGlobalString(context, KEY_ICON_MODE, Integer.toString(0));
-        putGlobalString(context, KEY_APP_LANGUAGE, "");
     }
 
     private static boolean getBoolean(
@@ -265,27 +231,6 @@ public final class AppSettingsStore {
             context.getContentResolver().insert(GLOBAL_URI, values);
         } catch (Throwable t) {
             AndroidLog.w(TAG, "Failed to write global setting: " + name, t);
-        }
-    }
-
-    private static int getAppLanguageIndexFromPrefs(@Nullable Context context, int defValue) {
-        try {
-            return PrefsBridge.getStringAsInt(PREF_APP_LANGUAGE, defValue);
-        } catch (IllegalStateException ignored) {
-            if (context == null) {
-                return defValue;
-            }
-            SharedPreferences prefs = context.createDeviceProtectedStorageContext()
-                .getSharedPreferences(PrefsBridge.PREFS_NAME, Context.MODE_PRIVATE);
-            String raw = prefs.getString(PREF_APP_LANGUAGE, String.valueOf(defValue));
-            if (TextUtils.isEmpty(raw)) {
-                return defValue;
-            }
-            try {
-                return Integer.parseInt(raw);
-            } catch (NumberFormatException ignored2) {
-                return defValue;
-            }
         }
     }
 }

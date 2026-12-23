@@ -4,47 +4,25 @@
 
 # HyperCeiler
 
-### Make HyperOS Great Again!
-
-简体中文&nbsp;&nbsp;|&nbsp;&nbsp;[繁體中文](/README_zh-HK.md)&nbsp;&nbsp;|&nbsp;&nbsp;[English](/README_en-US.md)&nbsp;&nbsp;|&nbsp;&nbsp;[Українська](/README_uk_UA.md)&nbsp;&nbsp;|&nbsp;&nbsp;[Português (Brasil)](/README_pt-BR.md)&nbsp;&nbsp;|&nbsp;&nbsp;[日本語](/README_ja-JP.md)
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/6302?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-6302" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/repositories/6302" alt="ReChronoRain%2FHyperCeiler | Trendshift" width="250" height="55"/>
-  </a>
-  <a href="https://trendshift.io/repositories/6302?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-6302" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/6302/daily?language=Java" alt="ReChronoRain%2FHyperCeiler | Trendshift" width="250" height="55"/>
-  </a>
-  <a href="https://trendshift.io/repositories/6302?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-6302" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/6302/weekly?language=Java" alt="ReChronoRain%2FHyperCeiler | Trendshift" width="250" height="55"/>
-  </a>
-</p>
+### HyperOS 4.x 简体中文测试版
 
 </div>
 
 
-## 使用说明
+## 安装与测试
 
-请在 [LSPosed](https://github.com/LSPosed/LSPosed/releases) 中启用 HyperCeiler，然后在 HyperCeiler 应用内启用对应的功能，重启作用域（需要 Root 权限）。
+本仓库的 [dev 分支](https://github.com/zeroedx/HyperCeiler/tree/dev) 面向 **Android 17（API 37）及以上、HyperOS 4.x、arm64-v8a** 设备，仅提供简体中文。部分功能仍在适配中。
 
-本模块<b>不支持</b>`修改较多的第三方 Xiaomi HyperOS ROM`、`修改较多的系统软件`，以及`部分国际 Xiaomi HyperOS ROM`。
+1. 打开 [GitHub Actions](https://github.com/zeroedx/HyperCeiler/actions/workflows/ci_build.yml?query=branch%3Adev)，选择最近一次成功的 `dev` 构建，在 Artifacts 中下载 APK。
+2. 如已安装其他签名的同包名版本，请先备份设置。Android 无法直接覆盖安装签名不同的应用。
+3. 安装后在 LSPosed 中启用 HyperCeiler，确认作用域，再在应用内逐项开启功能并重启相应作用域。重启作用域需要 Root 权限。
+4. 反馈问题时请附上构建文件名、设备型号、完整系统版本、复现步骤和相关日志。分享前请先移除日志中的个人信息。
 
-HyperCeiler 目前基于 HyperOS 3.0 Android 16 的手机端设备进行适配，可能存在覆盖不完整的问题。
+每次推送到 `dev` 都会触发一次 Canary 构建。工作流检查签名、最低 SDK 和 APK 中的原生库架构，校验通过后只上传一个 ARM64 安装包。
 
-提交反馈前请注意是否已有相同反馈，避免给开发者造成困扰。花相同精力看相同反馈是一件很浪费时间的事情。
+## 支持上游项目
 
-> MIUI 12/12.5/12.5E/13/14 Android 11/12/12L 的设备请使用 [1.3.130](https://github.com/ReChronoRain/Cemiuiler/releases/tag/1.3.130)。
->
-> MIUI 14/HyperOS 1.0 Android 13 的设备请使用 [2.5.156](https://github.com/ReChronoRain/HyperCeiler/releases/tag/2.5.156)。
->
-> HyperOS 1.0/2.0 Android 14 的设备请使用 [2.6.161](https://github.com/ReChronoRain/HyperCeiler/releases/tag/2.6.161)。
->
-> HyperOS 2.0 Android 15 请自行在 [os2](https://github.com/ReChronoRain/HyperCeiler/tree/os2) 分支构建，或使用 [2.10.166](https://github.com/ReChronoRain/HyperCeiler/releases/tag/2.10.166)。
-
-
-## 支持我们
-
-您可以在 [此处](https://www.sevtinge.com/donation) 捐赠以支持我们的开发。
+您可以在 [此处](https://www.sevtinge.com/donation) 捐赠以支持上游开发。
 
 
 ## 作用域包含的应用
@@ -135,27 +113,10 @@ HyperCeiler 目前基于 HyperOS 3.0 Android 16 的手机端设备进行适配�
 > 与 LSPosed 中推荐的作用域相同
 
 
-## 交流 & 反馈群组
-
-加入我们所创建的群组以反馈问题或是了解最新情况。
-
-[![badge_trguild]][trguild_url]
-[![badge_tcguild]][tcguild_url]
-[![badge_telegram]][telegram_url]
-
-
-## 为 HyperCeiler 贡献翻译
-
-我们使用了 Hosted Weblate 进行项目翻译同步，您可以在[这里](https://hosted.weblate.org/engage/hyperceiler/)为 HyperCeiler 项目贡献翻译。
-
-<a href="https://hosted.weblate.org/engage/hyperceiler/">
-<img src="https://hosted.weblate.org/widget/hyperceiler/multi-auto.svg" alt="翻译状态" />
-</a>
-
-> 注：当新语言翻译进度大于或等于 85% 时，将会进入合并流程，如果已添加的语言，翻译进度小于或等于源文本的 30%，将会暂时被移除，直到重新满足翻译进度大于或等于 85%。
-
-
 ## 感谢
+
+本分支基于 [ReChronoRain/HyperCeiler](https://github.com/ReChronoRain/HyperCeiler) 继续开发，感谢原作者、贡献者和简体中文翻译者。
+
 
 > HyperCeiler 使用了以下开源项目的部分或全部内容，感谢这些项目的开发者提供的大力支持（排名顺序不分先后）。
 
@@ -234,15 +195,3 @@ HyperCeiler 目前基于 HyperOS 3.0 Android 16 的手机端设备进行适配�
 - [「XposedBridge」 by rovo89](https://github.com/rovo89/XposedBridge)
 - [「ZygiskNext」 by LSPosed](https://github.com/LSPosed/ZygiskNext)
 - [「.xlDownload」 by Kr328](https://github.com/Kr328/.xlDownload)
-
-[trguild_url]: https://t.me/cemiuiler_release
-
-[badge_trguild]: https://img.shields.io/badge/TG-频道-4991D3?style=for-the-badge&logo=telegram
-
-[tcguild_url]: https://t.me/cemiuiler_canary
-
-[badge_tcguild]: https://img.shields.io/badge/TGCI-频道-4991D3?style=for-the-badge&logo=telegram
-
-[telegram_url]: https://t.me/cemiuiler
-
-[badge_telegram]: https://img.shields.io/badge/dynamic/json?style=for-the-badge&color=2CA5E0&label=Telegram&logo=telegram&query=%24.data.totalSubs&url=https%3A%2F%2Fapi.spencerwoo.com%2Fsubstats%2F%3Fsource%3Dtelegram%26queryKey%3Dcemiuiler

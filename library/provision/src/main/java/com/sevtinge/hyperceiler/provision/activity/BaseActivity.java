@@ -18,7 +18,6 @@
  */
 package com.sevtinge.hyperceiler.provision.activity;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 import com.sevtinge.hyperceiler.common.log.ModuleLog;
@@ -31,7 +30,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.sevtinge.hyperceiler.common.utils.AppLanguageHelper;
 import com.sevtinge.hyperceiler.provision.R;
 import com.sevtinge.hyperceiler.provision.utils.PageIntercepHelper;
 
@@ -39,13 +37,6 @@ import fan.provision.OobeUtils;
 import fan.provision.ProvisionBaseActivity;
 
 public abstract class BaseActivity extends ProvisionBaseActivity {
-
-    @Override
-    protected void attachBaseContext(Context newBase) {
-        // 引导页面中的所有子页面 Activity 都应跨语言切换后同步语言，
-        // 否则仅 DefaultActivity 被包裹会造成子页面仍然显示旧语言。
-        super.attachBaseContext(AppLanguageHelper.wrapContext(newBase));
-    }
 
     protected Fragment mFragment;
 
@@ -177,7 +168,6 @@ public abstract class BaseActivity extends ProvisionBaseActivity {
     public void setCheck(boolean jump) {
         mCheckNewJump = jump;
     }
-
 
     @Override
     public void finish() {
