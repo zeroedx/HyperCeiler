@@ -67,7 +67,9 @@ jobs:
           apk="${files[0]}"
           tools="$ANDROID_HOME/build-tools/37.0.0"
           signer=$("$tools/apksigner" verify --print-certs "$apk")
-          grep -Fx "Signer #1 certificate SHA-256 digest: ${{ steps.build.outputs.certificate }}" <<< "$signer"
+          fingerprint=$(awk '/certificate SHA-256 digest:/ {print $NF}' <<< "$signer" | sort -u)
+          [[ -n "$fingerprint" && "$fingerprint" == "${{ steps.build.outputs.certificate }}" ]] || { echo "::error::签名证书不匹配"; exit 1; }
+          echo "签名证书 SHA-256 $fingerprint"
           badging=$("$tools/aapt" dump badging "$apk")
           grep -E '^(package|sdkVersion|targetSdkVersion|locales|native-code):' <<< "$badging"
           grep -Fx "sdkVersion:'37'" <<< "$badging"
