@@ -1,12 +1,10 @@
 // file:noinspection DependencyNotationArgument
 import com.android.build.api.dsl.ApplicationBuildType
 import com.android.build.gradle.tasks.PackageAndroidArtifact
-import java.text.SimpleDateFormat
-import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import java.util.Date
 import java.util.Properties
-import java.util.TimeZone
 
 plugins {
     alias(libs.plugins.android.application)
@@ -21,6 +19,7 @@ val gitBranch: String by lazy {
     val branch = runGitCommand("branch", "--show-current") ?: "unknown"
     """github\.com[:/](.+?)(\.git)?$""".toRegex().find(url)?.groupValues?.get(1).orEmpty() + "/" + branch
 }
+// 保留上游的内部版本号偏移，保证同签名版本能继续覆盖安装。
 val gitVersionCode: Int by lazy { 5 + gitCommitCount }
 
 fun runGitCommand(vararg args: String): String? = runCatching {
@@ -49,14 +48,11 @@ android {
         minSdk = 37
         targetSdk = 37
         versionCode = gitVersionCode
-        versionName = "2.11.171"
-
-        val buildTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss").apply {
-            timeZone = TimeZone.getTimeZone("Asia/Shanghai")
-        }.format(Date())
+        val now = ZonedDateTime.now(ZoneId.of("Asia/Shanghai"))
+        versionName = "4.${now.monthValue}.$gitCommitCount"
 
         val buildConfigData = mapOf(
-            "BUILD_TIME" to buildTime,
+            "BUILD_TIME" to now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")),
             "BUILD_OS_NAME" to System.getProperty("os.name"),
             "BUILD_USER_NAME" to System.getProperty("user.name"),
             "BUILD_JAVA_VERSION" to System.getProperty("java.version"),
@@ -113,15 +109,6 @@ android {
         signingProperties?.getProperty(propertyName)?.takeIf { it.isNotBlank() }
             ?: providers.environmentVariable(environmentName).orNull?.takeIf { it.isNotBlank() }
 
-    val buildTimeSuffix: String by lazy {
-        SimpleDateFormat("MMddHHmm").apply {
-            timeZone = TimeZone.getTimeZone("Asia/Shanghai")
-        }.format(Date())
-    }
-    val dateSuffix: String by lazy {
-        DateTimeFormatter.ofPattern("yyyyMMdd").format(LocalDateTime.now())
-    }
-
     val signingStorePath = signingValue("storeFile", "STORE_FILE")
     val signingStorePassword = signingValue("storePassword", "STORE_PASSWORD")
     val signingKeyAlias = signingValue("keyAlias", "KEY_ALIAS")
@@ -157,21 +144,18 @@ android {
             applyBase()
             configSigning()
             buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
-            versionNameSuffix = "-$dateSuffix"
         }
 
         create("beta") {
             applyBase()
             configSigning()
             buildConfigField("String", "GIT_HASH", "\"$gitHashLong\"")
-            versionNameSuffix = "-$dateSuffix"
         }
 
         create("canary") {
             applyBase()
             configSigning()
             buildConfigField("String", "GIT_HASH", "\"$gitHashLong\"")
-            versionNameSuffix = "-${gitHash}-r${gitVersionCode}"
         }
 
         debug {
@@ -179,7 +163,6 @@ android {
             isMinifyEnabled = false
             buildConfigField("String", "GIT_HASH", "\"$gitHashLong\"")
             buildConfigField("String", "GIT_CODE", "\"$gitVersionCode\"")
-            versionNameSuffix = "-${buildTimeSuffix}-r${gitVersionCode}"
         }
     }
 
@@ -190,16 +173,8 @@ android {
     }
 }
 
-afterEvaluate {
-    base {
-        val buildTypeName = gradle.startParameter.taskNames
-            .firstOrNull { it.contains("assemble", ignoreCase = true) }
-            ?.substringAfterLast(":")
-            ?.replace("assemble", "", ignoreCase = true)
-            ?.lowercase() ?: "debug"
-        val suffix = android.buildTypes.findByName(buildTypeName)?.versionNameSuffix ?: ""
-        archivesName.set("$apkId-${android.defaultConfig.versionName}$suffix")
-    }
+base {
+    archivesName.set("$apkId-${android.defaultConfig.versionName}")
 }
 
 // https://stackoverflow.com/a/77745844

@@ -51,7 +51,7 @@ jobs:
           unset SIGNING_KEY
           ./gradlew :app:assembleCanary --no-daemon
 
-      - name: 检查签名、最低 SDK 和 ABI
+      - name: 检查签名、版本、最低 SDK 和 ABI
         id: verify
         shell: bash
         run: |
@@ -59,16 +59,20 @@ jobs:
           shopt -s nullglob
           files=(app/build/outputs/apk/canary/*.apk)
           [[ ${#files[@]} == 1 ]] || { echo "::error::应当只生成一个 APK"; exit 1; }
-          apk="HyperCeiler-dev-${GITHUB_SHA:0:8}-arm64-v8a.apk"
-          cp "${files[0]}" "$apk"
+          apk="${files[0]}"
           tools="$ANDROID_HOME/build-tools/37.0.0"
           "$tools/apksigner" verify --print-certs "$apk"
           badging=$("$tools/aapt" dump badging "$apk")
           grep -Fx "sdkVersion:'37'" <<< "$badging"
+          version=$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<< "$badging")
+          [[ "$version" =~ ^4\.([1-9]|1[0-2])\.[0-9]+$ && "${version##*.}" == "$(git rev-list --count HEAD)" ]]
+          echo "版本 $version"
           abis=$(unzip -Z1 "$apk" | awk -F/ '$1 == "lib" && /\.so$/ {print $2}' | sort -u)
           [[ "$abis" == arm64-v8a ]] || { echo "::error::APK 中的 ABI 异常 $abis"; exit 1; }
-          echo "apk=$apk" >> "$GITHUB_OUTPUT"
-          sha256sum "$apk" >> "$GITHUB_STEP_SUMMARY"
+          output="HyperCeiler-${version}-dev-${GITHUB_SHA:0:8}-arm64-v8a.apk"
+          cp "$apk" "$output"
+          echo "apk=$output" >> "$GITHUB_OUTPUT"
+          sha256sum "$output" >> "$GITHUB_STEP_SUMMARY"
 
       - name: 上传 APK
         uses: actions/upload-artifact@v7
