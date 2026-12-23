@@ -1,36 +1,19 @@
 <div align="center">
 
-<img src="imgs/icon.webp" width="160" height="160" style="display: block; margin: 0 auto;" alt="icon" />
+<img src="imgs/icon.webp" width="128" alt="HyperCeiler" />
 
 # HyperCeiler
 
-### HyperOS 4.x 简体中文版
+适用于小米澎湃 OS 4.x 的 LSPosed 模块
+
+Android 17 及以上 · arm64-v8a · 简体中文
+
+[下载 APK](https://github.com/zeroedx/HyperCeiler/actions/workflows/ci_build.yml?query=branch%3Adev+is%3Asuccess) · [上游项目](https://github.com/ReChronoRain/HyperCeiler)
 
 </div>
 
-
-## 安装与测试
-
-本仓库的 [dev 分支](https://github.com/zeroedx/HyperCeiler/tree/dev) 面向 **Android 17（API 37）及以上、HyperOS 4.x、arm64-v8a** 设备，仅提供简体中文。部分功能仍在适配中。
-
-1. 打开 [GitHub Actions](https://github.com/zeroedx/HyperCeiler/actions/workflows/ci_build.yml?query=branch%3Adev)，选择最近一次成功的 `dev` 构建，在 Artifacts 中下载 APK。
-2. 如已安装其他签名的同包名版本，请先备份设置。Android 无法直接覆盖安装签名不同的应用。
-3. 安装后在 LSPosed 中启用 HyperCeiler，确认作用域，再在应用内逐项开启功能并重启相应作用域。重启作用域需要 Root 权限。
-4. 反馈问题时请附上构建文件名、设备型号、完整系统版本、复现步骤和相关日志。分享前请先移除日志中的个人信息。
-
-每次推送到 `dev` 都会构建签名的正式版（Release）。工作流检查签名、最低 SDK 和 APK 中的原生库架构，校验通过后只上传一个 `HyperCeiler-版本号-arm64-v8a.apk`。维护者可在真机验收后直接发布同一个文件，工作流不会自动发布。
-
-版本名采用 `4.月份.提交总数`。其中 `4` 代表本分支只适配 HyperOS 4，月份按北京时间的构建日期计算，提交总数取自 `git rev-list --count HEAD`，包含继承的历史记录。请使用完整 Git 历史构建。
-
-## 支持上游项目
-
-您可以在 [此处](https://www.sevtinge.com/donation) 捐赠以支持上游开发。
-
-
-## 作用域包含的应用
-
 <details>
-    <summary>点击展开折叠的内容</summary>
+<summary>LSPosed 推荐作用域</summary>
 
 | 应用名                | 包名                                 |
 |:-------------------|:-----------------------------------|
@@ -112,15 +95,10 @@
 
 </details>
 
-> 与 LSPosed 中推荐的作用域相同
+<details>
+<summary>开源致谢</summary>
 
-
-## 感谢
-
-本分支基于 [ReChronoRain/HyperCeiler](https://github.com/ReChronoRain/HyperCeiler) 继续开发，感谢原作者、贡献者和简体中文翻译者。
-
-
-> HyperCeiler 使用了以下开源项目的部分或全部内容，感谢这些项目的开发者提供的大力支持（排名顺序不分先后）。
+感谢 [HyperCeiler](https://github.com/ReChronoRain/HyperCeiler) 的原作者、贡献者和以下开源项目。
 
 - [「Accompanist」 by Android Open Source Project, Google Inc.](https://google.github.io/accompanist)
 - [「Android」 by Android Open Source Project, Google Inc.](https://source.android.google.cn/license)
@@ -197,3 +175,5 @@
 - [「XposedBridge」 by rovo89](https://github.com/rovo89/XposedBridge)
 - [「ZygiskNext」 by LSPosed](https://github.com/LSPosed/ZygiskNext)
 - [「.xlDownload」 by Kr328](https://github.com/Kr328/.xlDownload)
+
+</details>
