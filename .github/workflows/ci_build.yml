@@ -30,6 +30,8 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0" "cmake;3.22.1"
 
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
 
       - name: 构建签名测试版
         shell: bash
@@ -63,6 +65,7 @@ jobs:
           tools="$ANDROID_HOME/build-tools/37.0.0"
           "$tools/apksigner" verify --print-certs "$apk"
           badging=$("$tools/aapt" dump badging "$apk")
+          grep -E '^(package|sdkVersion|targetSdkVersion|locales|native-code):' <<< "$badging"
           grep -Fx "sdkVersion:'37'" <<< "$badging"
           version=$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" <<< "$badging")
           [[ "$version" =~ ^4\.([1-9]|1[0-2])\.[0-9]+$ && "${version##*.}" == "$(git rev-list --count HEAD)" ]]
