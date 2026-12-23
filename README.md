@@ -4,9 +4,7 @@
 
 # HyperCeiler
 
-适用于小米澎湃 OS 4.x 的 LSPosed 模块
-
-Android 17 及以上 · arm64-v8a · 简体中文
+最低支持 HyperOS 4 和 Android 17
 
 [下载 APK](https://github.com/zeroedx/HyperCeiler/actions/workflows/ci_build.yml?query=branch%3Adev+is%3Asuccess) · [上游项目](https://github.com/ReChronoRain/HyperCeiler)
 
