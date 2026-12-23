@@ -34,19 +34,20 @@ jobs:
       - name: 构建签名测试版
         shell: bash
         env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY: ${{ secrets.KEYSTORE_BASE64 || secrets.SIGNING_KEY || secrets.KEYSTORE || secrets.KEY_STORE_BASE64 }}
           STORE_FILE: ${{ runner.temp }}/dev.jks
-          STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEY_STORE_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || secrets.STORE_PASSWORD || secrets.KEY_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.KEYSTORE_ALIAS || secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           GIT_ACTOR: ${{ secrets.GIT_ACTOR || github.actor }}
           GIT_TOKEN: ${{ secrets.GIT_TOKEN || github.token }}
         run: |
           set -euo pipefail
-          : "${SIGNING_KEY:?缺少 SIGNING_KEY}" "${STORE_PASSWORD:?缺少 KEY_STORE_PASSWORD}" "${KEY_ALIAS:?缺少 ALIAS}"
+          : "${SIGNING_KEY:?缺少 KEYSTORE_BASE64}" "${STORE_PASSWORD:?缺少 KEYSTORE_PASSWORD}" "${KEY_ALIAS:?缺少 KEY_ALIAS}"
+          export KEY_PASSWORD="${KEY_PASSWORD:-$STORE_PASSWORD}"
           umask 077
           trap 'rm -f "$STORE_FILE"' EXIT
-          printf '%s' "$SIGNING_KEY" | base64 --decode > "$STORE_FILE"
+          printf '%s' "$SIGNING_KEY" | tr -d '[:space:]' | base64 --decode > "$STORE_FILE"
           unset SIGNING_KEY
           ./gradlew :app:assembleCanary --no-daemon
 
