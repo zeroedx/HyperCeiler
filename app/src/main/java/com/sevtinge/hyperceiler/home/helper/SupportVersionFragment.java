@@ -109,18 +109,9 @@ public class SupportVersionFragment extends SettingsPreferenceFragment {
     }
 
     private String getCurrentVersionText() {
-        String version = getSystemVersionIncremental().substring(2);
-        int androidVersion = getAndroidVersion();
-        return "Android " + androidVersion + " - HyperOS " + version;
+        String version = getSystemVersionIncremental();
+        if (version.startsWith("OS")) version = version.substring(2);
+        if (version.isBlank()) version = "4.x";
+        return "Android " + Build.VERSION.RELEASE + " - HyperOS " + version;
     }
-
-    private int getAndroidVersion() {
-        return switch (Build.VERSION.SDK_INT) {
-            case 37 -> 17;
-            case 36 -> 16;
-            case 35 -> 15;
-            default -> Build.VERSION.SDK_INT;
-        };
-    }
-
 }

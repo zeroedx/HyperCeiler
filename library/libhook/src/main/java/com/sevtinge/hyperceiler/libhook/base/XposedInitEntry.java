@@ -93,6 +93,7 @@ public class XposedInitEntry extends XposedModule {
 
     @Override
     public void onModuleLoaded(@NonNull ModuleLoadedParam param) {
+        if (!DeviceHelper.System.isVersionListed()) return;
         initModule(param);
     }
 
@@ -130,12 +131,14 @@ public class XposedInitEntry extends XposedModule {
 
     @Override
     public void onSystemServerStarting(@NonNull SystemServerStartingParam lpparam) {
+        if (!DeviceHelper.System.isVersionListed()) return;
         mTarget = PackageTarget.ofSystemServer(lpparam);
         EzXposed.initOnSystemServerStarting(lpparam);
     }
 
     @Override
     public void onPackageReady(@NonNull PackageReadyParam lpparam) {
+        if (!DeviceHelper.System.isVersionListed()) return;
         super.onPackageReady(lpparam);
         if (!lpparam.isFirstPackage()) return;
         mTarget = PackageTarget.ofPackageReady(lpparam);
@@ -144,6 +147,7 @@ public class XposedInitEntry extends XposedModule {
 
     @Override
     public boolean onHotReloading(@NonNull HotReloadingParam param) {
+        if (!DeviceHelper.System.isVersionListed()) return false;
         // Reject before capture/cleanup or pausing the live config publisher. On OS4/SDK37,
         // even an identical APK's resource migration reproduced a later native resource crash.
         // Keep the old generation intact until normal process startup loads the new APK.
@@ -231,6 +235,7 @@ public class XposedInitEntry extends XposedModule {
 
     @Override
     public void onHotReloaded(@NonNull HotReloadedParam param) {
+        if (!DeviceHelper.System.isVersionListed()) return;
         // API 102 不会为热重载自动重放 onModuleLoaded；这里重建新 generation 的运行时并注册
         // onTargetReady。重复调用保持幂等，避免重复注册回调。
         initializeRuntime(param, true);
