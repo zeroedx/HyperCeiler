@@ -46,7 +46,7 @@ android {
 
     defaultConfig {
         applicationId = namespace
-        minSdk = 35
+        minSdk = 37
         targetSdk = 37
         versionCode = gitVersionCode
         versionName = "2.11.171"

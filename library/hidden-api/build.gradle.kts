@@ -6,6 +6,10 @@ android {
     namespace = "com.android.internal"
     compileSdk = 37
 
+    defaultConfig {
+        minSdk = 37
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
