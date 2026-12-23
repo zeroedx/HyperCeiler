@@ -34,6 +34,7 @@ jobs:
           cache-read-only: false
 
       - name: 构建签名测试版
+        id: build
         shell: bash
         env:
           SIGNING_KEY: ${{ secrets.KEYSTORE_BASE64 || secrets.SIGNING_KEY || secrets.KEYSTORE || secrets.KEY_STORE_BASE64 }}
@@ -51,6 +52,8 @@ jobs:
           trap 'rm -f "$STORE_FILE"' EXIT
           printf '%s' "$SIGNING_KEY" | tr -d '[:space:]' | base64 --decode > "$STORE_FILE"
           unset SIGNING_KEY
+          cert=$(keytool -exportcert -keystore "$STORE_FILE" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" | sha256sum)
+          echo "certificate=${cert%% *}" >> "$GITHUB_OUTPUT"
           ./gradlew :app:assembleCanary --no-daemon
 
       - name: 检查签名、版本、最低 SDK 和 ABI
@@ -63,7 +66,8 @@ jobs:
           [[ ${#files[@]} == 1 ]] || { echo "::error::应当只生成一个 APK"; exit 1; }
           apk="${files[0]}"
           tools="$ANDROID_HOME/build-tools/37.0.0"
-          "$tools/apksigner" verify --print-certs "$apk"
+          signer=$("$tools/apksigner" verify --print-certs "$apk")
+          grep -Fx "Signer #1 certificate SHA-256 digest: ${{ steps.build.outputs.certificate }}" <<< "$signer"
           badging=$("$tools/aapt" dump badging "$apk")
           grep -E '^(package|sdkVersion|targetSdkVersion|locales|native-code):' <<< "$badging"
           grep -Fx "sdkVersion:'37'" <<< "$badging"
@@ -83,3 +87,26 @@ jobs:
           path: ${{ steps.verify.outputs.apk }}
           if-no-files-found: error
           archive: false
+
+  cleanup:
+    name: 清理 dev 旧的失败记录
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    concurrency: cleanup-hyperceiler-dev
+    steps:
+      - name: 仅删除当前工作流在 dev 上更早的失败构建
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY/actions"
+          failed=$(gh api --paginate "$repo/workflows/ci_build.yml/runs?branch=dev&event=push&status=failure&per_page=100" \
+            --jq '.workflow_runs[] | select(.head_branch == "dev" and .conclusion == "failure") | .id')
+          for run in $failed; do
+            if (( run < GITHUB_RUN_ID )); then
+              gh api --method DELETE "$repo/runs/$run"
+              echo "已清理 dev 构建 $run"
+            fi
+          done
