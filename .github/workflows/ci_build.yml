@@ -3,6 +3,16 @@ name: HyperCeiler dev
 on:
   push:
     branches: [dev]
+    paths:
+      - 'app/**'
+      - 'library/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - '!**/*.md'
+      - '!**/src/test/**'
+      - '!**/src/androidTest/**'
   workflow_dispatch:
 
 permissions:
