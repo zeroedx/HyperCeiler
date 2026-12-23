@@ -33,7 +33,7 @@ jobs:
         with:
           cache-read-only: false
 
-      - name: 构建签名测试版
+      - name: 构建签名正式版
         id: build
         shell: bash
         env:
@@ -54,7 +54,7 @@ jobs:
           unset SIGNING_KEY
           cert=$(keytool -exportcert -keystore "$STORE_FILE" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" | sha256sum)
           echo "certificate=${cert%% *}" >> "$GITHUB_OUTPUT"
-          ./gradlew :app:assembleCanary --no-daemon
+          ./gradlew :app:assembleRelease --no-daemon
 
       - name: 检查签名、版本、最低 SDK 和 ABI
         id: verify
@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(app/build/outputs/apk/canary/*.apk)
+          files=(app/build/outputs/apk/release/*.apk)
           [[ ${#files[@]} == 1 ]] || { echo "::error::应当只生成一个 APK"; exit 1; }
           apk="${files[0]}"
           tools="$ANDROID_HOME/build-tools/37.0.0"
@@ -78,7 +78,7 @@ jobs:
           echo "版本 $version"
           abis=$(unzip -Z1 "$apk" | awk -F/ '$1 == "lib" && /\.so$/ {print $2}' | sort -u)
           [[ "$abis" == arm64-v8a ]] || { echo "::error::APK 中的 ABI 异常 $abis"; exit 1; }
-          output="HyperCeiler-${version}-dev-${GITHUB_SHA:0:8}-arm64-v8a.apk"
+          output="HyperCeiler-${version}-arm64-v8a.apk"
           cp "$apk" "$output"
           echo "apk=$output" >> "$GITHUB_OUTPUT"
           sha256sum "$output" >> "$GITHUB_STEP_SUMMARY"
