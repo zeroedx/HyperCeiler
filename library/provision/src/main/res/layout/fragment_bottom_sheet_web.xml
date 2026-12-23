@@ -16,25 +16,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <RelativeLayout
+            <com.sevtinge.hyperceiler.provision.widget.MarkdownView
+                android:id="@+id/markdown"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <com.sevtinge.hyperceiler.provision.widget.MarkdownView
-                    android:id="@+id/markdown"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-                <TextView
-                    android:id="@+id/verification_code_tip"
-                    android:paddingHorizontal="8dp"
-                    style="@style/ProvisionListSecondaryTextStyle"
-                    android:layout_marginBottom="24dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/markdown"/>
-
-            </RelativeLayout>
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp" />
 
         </androidx.core.widget.NestedScrollView>
 

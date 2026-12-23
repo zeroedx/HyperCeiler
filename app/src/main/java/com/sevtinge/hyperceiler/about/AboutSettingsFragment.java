@@ -198,13 +198,13 @@ public class AboutSettingsFragment extends BasePreferenceFragment
         userInfoUpdated = true;
         new Thread(() -> {
             try {
-                Bitmap bitmap = getUserAvatar("89193494", "256");
-                String name = getUserName("Sevtinge");
+                Bitmap bitmap = getUserAvatar("105665581", "256");
+                String name = getUserName("zeroedx");
 
                 runOnUiThreadIfAlive(() -> {
                     if (mAuthor != null) {
                         mAuthor.setIcon(new BitmapDrawable(getResources(), bitmap));
-                        mAuthor.setTitle(name != null ? name : "Sevtinge");
+                        mAuthor.setTitle(name != null ? name : "zeroedx");
                     }
                 });
             } catch (Exception e) {
